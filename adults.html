@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australia Data Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a365d, #2c5282);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-text h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header-text p {
+            opacity: 0.9;
+        }
+        
+        .home-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            color: #2c5282;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a365d;
+            margin: 0.5rem 0;
+        }
+        
+        .card-change {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .card-change.positive {
+            color: #38a169;
+        }
+        
+        .card-change.negative {
+            color: #e53e3e;
+        }
+        
+        .full-width-card {
+            grid-column: 1 / -1;
+        }
+        
+        .data-table-container {
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table th {
+            background-color: #f7fafc;
+            color: #2c5282;
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f7fafc;
+        }
+        
+        .chart-container {
+            height: 300px;
+            background: #f7fafc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            margin: 1rem 0;
+            border: 1px dashed #cbd5e0;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: #718096;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab.active {
+            color: #2c5282;
+            font-weight: 600;
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #2c5282;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #1a365d;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2c5282;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .info-list {
+            list-style-type: none;
+        }
+        
+        .info-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        footer {
+            background: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>Australia Data Dashboard</h1>
+                <p>Comprehensive analysis of climate, geography, and demographics</p>
+            </div>
+            <a href="index.html" class="home-btn"><i class="fas fa-home"></i></a>
+        </div>
+    </header>
+    
+    <main>
+        <h2 class="section-title">Key Indicators</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-thermometer-half"></i> Average Temperature</div>
+                </div>
+                <div class="card-value">21.4°C</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> +1.3°C since 2000
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-cloud-rain"></i> Annual Rainfall</div>
+                </div>
+                <div class="card-value">442mm</div>
+                <div class="card-change negative">
+                    <i class="fas fa-arrow-down"></i> -3% in 20 years
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-smog"></i> CO₂ Emissions</div>
+                </div>
+                <div class="card-value">16.4 tons</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> +1.7 tons since 2000
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-users"></i> Population</div>
+                </div>
+                <div class="card-value">26.4M</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> +1.2% annual growth
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-city"></i> Urban Population</div>
+                </div>
+                <div class="card-value">86.6%</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> +2.1% since 2000
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-heartbeat"></i> Life Expectancy</div>
+                </div>
+                <div class="card-value">83.4 years</div>
+                <div class="card-change positive">
+                    <i class="fas fa-arrow-up"></i> +3.2 years since 2000
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Climate Data Analysis (2000-2023)</h2>
+        <div class="card full-width-card">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'temp-data')">Temperature</button>
+                <button class="tab" onclick="openTab(event, 'rain-data')">Rainfall</button>
+                <button class="tab" onclick="openTab(event, 'co2-data')">CO₂ Emissions</button>
+                <button class="tab" onclick="openTab(event, 'extreme-events')">Extreme Events</button>
+            </div>
+            
+            <div id="temp-data" class="tab-content active">
+                <div class="chart-container">
+                    <i class="fas fa-chart-line fa-3x"></i>
+                    <p style="margin-left: 1rem;">Temperature Trend Chart (2000-2023)</p>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Temperature (°C)</th>
+                                <th>Change from Previous</th>
+                                <th>Anomaly</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2000</td>
+                                <td>20.1</td>
+                                <td>-</td>
+                                <td>-0.3°C</td>
+                            </tr>
+                            <tr>
+                                <td>2005</td>
+                                <td>20.9</td>
+                                <td>+0.8°C</td>
+                                <td>+0.5°C</td>
+                            </tr>
+                            <tr>
+                                <td>2010</td>
+                                <td>21.5</td>
+                                <td>+0.6°C</td>
+                                <td>+1.1°C</td>
+                            </tr>
+                            <tr>
+                                <td>2015</td>
+                                <td>22.0</td>
+                                <td>+0.5°C</td>
+                                <td>+1.6°C</td>
+                            </tr>
+                            <tr>
+                                <td>2020</td>
+                                <td>22.7</td>
+                                <td>+0.7°C</td>
+                                <td>+2.3°C</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>22.9</td>
+                                <td>+0.2°C</td>
+                                <td>+2.5°C</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1.5rem;">The temperature data shows a clear warming trend over the past 23 years, with an average increase of 1.3°C since 2000. The warmest year on record was 2019 at 23.1°C, while the coldest year was 2003 at 19.2°C.</p>
+            </div>
+            
+            <div id="rain-data" class="tab-content">
+                <div class="chart-container">
+                    <i class="fas fa-chart-area fa-3x"></i>
+                    <p style="margin-left: 1rem;">Rainfall Trend Chart (2000-2023)</p>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Rainfall (mm)</th>
+                                <th>Change from Previous</th>
+                                <th>% Change</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2000</td>
+                                <td>490</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2005</td>
+                                <td>475</td>
+                                <td>-15mm</td>
+                                <td>-3.1%</td>
+                            </tr>
+                            <tr>
+                                <td>2010</td>
+                                <td>460</td>
+                                <td>-15mm</td>
+                                <td>-3.2%</td>
+                            </tr>
+                            <tr>
+                                <td>2015</td>
+                                <td>455</td>
+                                <td>-5mm</td>
+                                <td>-1.1%</td>
+                            </tr>
+                            <tr>
+                                <td>2020</td>
+                                <td>448</td>
+                                <td>-7mm</td>
+                                <td>-1.5%</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>442</td>
+                                <td>-6mm</td>
+                                <td>-1.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1.5rem;">Rainfall has shown a consistent decreasing trend over the past two decades, with an overall reduction of approximately 3% since 2000. This decline is particularly concerning for agricultural regions and water security.</p>
+            </div>
+            
+            <div id="co2-data" class="tab-content">
+                <div class="chart-container">
+                    <i class="fas fa-chart-bar fa-3x"></i>
+                    <p style="margin-left: 1rem;">CO₂ Emissions Per Capita (2000-2023)</p>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>CO₂ Tons Per Capita</th>
+                                <th>Change from Previous</th>
+                                <th>% Change</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2000</td>
+                                <td>14.7</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2010</td>
+                                <td>15.2</td>
+                                <td>+0.5 tons</td>
+                                <td>+3.4%</td>
+                            </tr>
+                            <tr>
+                                <td>2020</td>
+                                <td>16.1</td>
+                                <td>+0.9 tons</td>
+                                <td>+5.9%</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>16.4</td>
+                                <td>+0.3 tons</td>
+                                <td>+1.9%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1.5rem;">CO₂ emissions per capita have steadily increased by 11.6% since 2000, despite global efforts to reduce carbon emissions. This trend presents challenges for Australia's commitments to international climate agreements.</p>
+            </div>
+            
+            <div id="extreme-events" class="tab-content">
+                <div class="two-column">
+                    <div>
+                        <h3 style="margin-bottom: 1rem; color: #2c5282;">Extreme Weather Events (2000-2023)</h3>
+                        <ul class="info-list">
+                            <li>
+                                <span class="info-label">Major Drought Years</span>
+                                <span>8</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Above Average Cyclone Seasons</span>
+                                <span>4</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Severe Heatwaves</span>
+                                <span>2 (2013, 2019)</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Major Flood Events</span>
+                                <span>6</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Bushfire Disasters</span>
+                                <span>5</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 1rem; color: #2c5282;">Economic Impact</h3>
+                        <ul class="info-list">
+                            <li>
+                                <span class="info-label">Total Cost (2000-2023)</span>
+                                <span>$120.5 billion</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Costliest Event</span>
+                                <span>2019-2020 Bushfires ($65bn)</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Lives Lost</span>
+                                <span>842</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Homes Destroyed</span>
+                                <span>24,675</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5rem;">Australia has experienced an increase in the frequency and intensity of extreme weather events over the past two decades. The 2019-2020 bushfire season was particularly devastating, with unprecedented scale and economic impact.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Geographic & Demographic Information</h2>
+        <div class="two-column">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-map-marked-alt"></i> Geographic Data</div>
+                </div>
+                <ul class="info-list">
+                    <li>
+                        <span class="info-label">Location</span>
+                        <span>Oceania, continent between the Indian Ocean and the South Pacific Ocean</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Geographic Coordinates</span>
+                        <span>27 00 S, 133 00 E</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Area</span>
+                        <span>7,692,024 sq km</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Area Comparative</span>
+                        <span>Slightly smaller than US contiguous 48 states</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Coastline</span>
+                        <span>25,760 km</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-users"></i> Demographic Data</div>
+                </div>
+                <ul class="info-list">
+                    <li>
+                        <span class="info-label">Population</span>
+                        <span>26.4 million (2023)</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Population Growth Rate</span>
+                        <span>1.2% annually</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Urban Population</span>
+                        <span>86.6% of total</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Median Age</span>
+                        <span>38.3 years</span>
+                    </li>
+                    <li>
+                        <span class="info-label">Life Expectancy</span>
+                        <span>83.4 years</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card full-width-card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <div class="card-title"><i class="fas fa-flag"></i> Government & Economy</div>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #2c5282;">Government</h3>
+                    <ul class="info-list">
+                        <li>
+                            <span class="info-label">Government Type</span>
+                            <span>Federal parliamentary democracy and constitutional monarchy</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Chief of State</span>
+                            <span>King Charles III</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Head of Government</span>
+                            <span>Prime Minister</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Capital</span>
+                            <span>Canberra</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #2c5282;">Economy</h3>
+                    <ul class="info-list">
+                        <li>
+                            <span class="info-label">GDP (Nominal)</span>
+                            <span>$1.55 trillion</span>
+                        </li>
+                        <li>
+                            <span class="info-label">GDP Per Capita</span>
+                            <span>$60,400</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Currency</span>
+                            <span>Australian Dollar (AUD)</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Major Industries</span>
+                            <span>Mining, Financial Services, Manufacturing</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Australia Country Data Portal. Professional data analysis and insights.</p>
+    </footer>
+    
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabs;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].className = tabs[i].className.replace(" active", "");
+            }
+            
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

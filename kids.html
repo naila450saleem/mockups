@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australia for Kids</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background-color: #87CEEB;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #FF9E1B;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .home-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            color: #FF9E1B;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .home-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: white;
+            margin-top: 0.5rem;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .country-intro {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .country-intro img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #FF9E1B;
+        }
+        
+        .country-intro h2 {
+            color: #FF9E1B;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .country-intro p {
+            font-size: 1.1rem;
+        }
+        
+        .fun-facts {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .fun-facts h2 {
+            color: #FF9E1B;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .fact-card {
+            background: #FFF8DC;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s;
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .fact-card i {
+            font-size: 2rem;
+            color: #FF9E1B;
+        }
+        
+        .climate-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .climate-section h2 {
+            color: #FF9E1B;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .climate-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .climate-card {
+            background: linear-gradient(to bottom, #87CEEB, #98D8E8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .climate-card h3 {
+            color: #FF9E1B;
+            margin-bottom: 0.5rem;
+        }
+        
+        .climate-card p {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .animals-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .animals-section h2 {
+            color: #FF9E1B;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .animal-card {
+            background: #FFF8DC;
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .animal-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .animal-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: #FF9E1B;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .country-intro {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .country-intro img {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="home-btn"><i class="fas fa-home"></i></a>
+        <h1>Australia for Kids</h1>
+        <p class="subtitle">Discover the land Down Under!</p>
+    </header>
+    
+    <main>
+        <section class="country-intro">
+            <img src="https://picsum.photos/seed/australia-map/200/200.jpg" alt="Australia Map">
+            <div>
+                <h2>Welcome to Australia!</h2>
+                <p>Australia is a big country and also a continent! It's surrounded by water and is famous for its cute animals, beautiful beaches, and the Outback desert. Let's learn some fun facts about this amazing place!</p>
+            </div>
+        </section>
+        
+        <section class="fun-facts">
+            <h2><i class="fas fa-star"></i> Fun Facts About Australia</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Australia is in the Southern Hemisphere between the Indian Ocean and the South Pacific Ocean.</p>
+                    </div>
+                </div>
+                <div class="fact-card">
+                    <i class="fas fa-ruler"></i>
+                    <div>
+                        <h3>Size</h3>
+                        <p>Australia is the 6th largest country in the world!</p>
+                    </div>
+                </div>
+                <div class="fact-card">
+                    <i class="fas fa-city"></i>
+                    <div>
+                        <h3>Capital</h3>
+                        <p>Canberra is the capital city of Australia.</p>
+                    </div>
+                </div>
+                <div class="fact-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3>Population</h3>
+                        <p>About 26 million people live in Australia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="climate-section">
+            <h2><i class="fas fa-cloud-sun"></i> Australia's Climate</h2>
+            <div class="climate-cards">
+                <div class="climate-card">
+                    <h3>Average Temperature</h3>
+                    <p>21.4°C</p>
+                </div>
+                <div class="climate-card">
+                    <h3>Warmest Year</h3>
+                    <p>2019 (23.1°C)</p>
+                </div>
+                <div class="climate-card">
+                    <h3>Coldest Year</h3>
+                    <p>2003 (19.2°C)</p>
+                </div>
+                <div class="climate-card">
+                    <h3>Rainfall Trend</h3>
+                    <p>Decreasing (-3% in 20 years)</p>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; text-align: center; font-size: 1.1rem;">Australia has mostly dry weather with tropical areas in the north. Sometimes there are droughts and heatwaves.</p>
+        </section>
+        
+        <section class="animals-section">
+            <h2><i class="fas fa-paw"></i> Amazing Australian Animals</h2>
+            <div class="animals-grid">
+                <div class="animal-card">
+                    <img src="https://picsum.photos/seed/kangaroo/100/100.jpg" alt="Kangaroo">
+                    <h3>Kangaroo</h3>
+                    <p>Hops around and has a pouch for babies!</p>
+                </div>
+                <div class="animal-card">
+                    <img src="https://picsum.photos/seed/koala/100/100.jpg" alt="Koala">
+                    <h3>Koala</h3>
+                    <p>Eats eucalyptus leaves and sleeps a lot!</p>
+                </div>
+                <div class="animal-card">
+                    <img src="https://picsum.photos/seed/platypus/100/100.jpg" alt="Platypus">
+                    <h3>Platypus</h3>
+                    <p>A weird mammal that lays eggs!</p>
+                </div>
+                <div class="animal-card">
+                    <img src="https://picsum.photos/seed/kookaburra/100/100.jpg" alt="Kookaburra">
+                    <h3>Kookaburra</h3>
+                    <p>A bird that laughs loudly!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Australia Country Data Portal. Made for kids who love to learn!</p>
+    </footer>
+</body>
+</html>

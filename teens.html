@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australia for Teens</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .home-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .home-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 0.5rem;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .country-overview {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .country-overview h2 {
+            color: #2575fc;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #6a11cb;
+            padding-bottom: 0.5rem;
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .overview-item {
+            background: rgba(106, 17, 203, 0.1);
+            border-radius: 10px;
+            padding: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .overview-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .overview-item h3 {
+            color: #6a11cb;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .data-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .data-section h2 {
+            color: #2575fc;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #6a11cb;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: #555;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab.active {
+            color: #2575fc;
+            font-weight: bold;
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #2575fc;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .chart-placeholder {
+            background: rgba(106, 17, 203, 0.05);
+            border: 2px dashed #6a11cb;
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #6a11cb;
+            font-size: 1.2rem;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .data-table th {
+            background: rgba(106, 17, 203, 0.1);
+            color: #6a11cb;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(37, 117, 252, 0.05);
+        }
+        
+        .trend-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .trend-card {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .trend-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .trend-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .trend-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .trend-card .change {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .trend-card .change.positive::before {
+            content: '↑ ';
+            color: #4CAF50;
+        }
+        
+        .trend-card .change.negative::before {
+            content: '↓ ';
+            color: #F44336;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1 0 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="home-btn"><i class="fas fa-home"></i></a>
+        <h1>Australia for Teens</h1>
+        <p class="subtitle">Explore data and trends about the land Down Under</p>
+    </header>
+    
+    <main>
+        <section class="country-overview">
+            <h2>Australia at a Glance</h2>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <p>Oceania, continent between the Indian Ocean and the South Pacific Ocean</p>
+                </div>
+                <div class="overview-item">
+                    <h3><i class="fas fa-globe-americas"></i> Coordinates</h3>
+                    <p>27 00 S, 133 00 E</p>
+                </div>
+                <div class="overview-item">
+                    <h3><i class="fas fa-users"></i> Population</h3>
+                    <p>26.4 million (2023)</p>
+                </div>
+                <div class="overview-item">
+                    <h3><i class="fas fa-city"></i> Urban Population</h3>
+                    <p>86.6% of total population</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="data-section">
+            <h2>Climate & Environmental Data</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+                <button class="tab" onclick="openTab(event, 'temperature')">Temperature</button>
+                <button class="tab" onclick="openTab(event, 'rainfall')">Rainfall</button>
+                <button class="tab" onclick="openTab(event, 'emissions')">CO₂ Emissions</button>
+            </div>
+            
+            <div id="overview" class="tab-content active">
+                <div class="trend-cards">
+                    <div class="trend-card">
+                        <h3>Average Temperature</h3>
+                        <div class="value">21.4°C</div>
+                        <div class="change positive">+1.3°C since 2000</div>
+                    </div>
+                    <div class="trend-card">
+                        <h3>Rainfall Trend</h3>
+                        <div class="value">442mm</div>
+                        <div class="change negative">-3% in 20 years</div>
+                    </div>
+                    <div class="trend-card">
+                        <h3>CO₂ Emissions</h3>
+                        <div class="value">16.4 tons</div>
+                        <div class="change positive">+1.7 tons since 2000</div>
+                    </div>
+                    <div class="trend-card">
+                        <h3>Extreme Events</h3>
+                        <div class="value">14</div>
+                        <div class="change">Major events in 20 years</div>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5rem;">Australia's climate has been changing over the past two decades, with rising temperatures, decreasing rainfall, and an increase in extreme weather events like droughts and heatwaves. The country has experienced 8 major drought years, 4 cyclone seasons above average, and 2 severe heatwaves in 2013 and 2019.</p>
+            </div>
+            
+            <div id="temperature" class="tab-content">
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-line"></i> Temperature Trend Chart (2000-2023)
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Temperature (°C)</th>
+                            <th>Change from Previous</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2000</td>
+                            <td>20.1</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>2005</td>
+                            <td>20.9</td>
+                            <td>+0.8°C</td>
+                        </tr>
+                        <tr>
+                            <td>2010</td>
+                            <td>21.5</td>
+                            <td>+0.6°C</td>
+                        </tr>
+                        <tr>
+                            <td>2015</td>
+                            <td>22.0</td>
+                            <td>+0.5°C</td>
+                        </tr>
+                        <tr>
+                            <td>2020</td>
+                            <td>22.7</td>
+                            <td>+0.7°C</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>22.9</td>
+                            <td>+0.2°C</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="rainfall" class="tab-content">
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-area"></i> Rainfall Trend Chart (2000-2023)
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Rainfall (mm)</th>
+                            <th>Change from Previous</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2000</td>
+                            <td>490</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>2005</td>
+                            <td>475</td>
+                            <td>-15mm</td>
+                        </tr>
+                        <tr>
+                            <td>2010</td>
+                            <td>460</td>
+                            <td>-15mm</td>
+                        </tr>
+                        <tr>
+                            <td>2015</td>
+                            <td>455</td>
+                            <td>-5mm</td>
+                        </tr>
+                        <tr>
+                            <td>2020</td>
+                            <td>448</td>
+                            <td>-7mm</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>442</td>
+                            <td>-6mm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="emissions" class="tab-content">
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-bar"></i> CO₂ Emissions Per Capita (2000-2023)
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>CO₂ Tons Per Capita</th>
+                            <th>Change from Previous</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2000</td>
+                            <td>14.7</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>2010</td>
+                            <td>15.2</td>
+                            <td>+0.5 tons</td>
+                        </tr>
+                        <tr>
+                            <td>2020</td>
+                            <td>16.1</td>
+                            <td>+0.9 tons</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>16.4</td>
+                            <td>+0.3 tons</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="data-section">
+            <h2>Population & Society</h2>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <h3><i class="fas fa-birthday-cake"></i> Life Expectancy</h3>
+                    <p>83.4 years (total)</p>
+                    <p>81.2 years (male)</p>
+                    <p>85.7 years (female)</p>
+                </div>
+                <div class="overview-item">
+                    <h3><i class="fas fa-language"></i> Languages</h3>
+                    <p>English 72.7%</p>
+                    <p>Mandarin 2.5%</p>
+                    <p>Arabic 1.4%</p>
+                </div>
+                <div class="overview-item">
+                    <h3><i class="fas fa-pray"></i> Religions</h3>
+                    <p>Catholic 22.6%</p>
+                    <td>No Religion 30.1%</td>
+                    <p>Anglican 13.3%</p>
+                </div>
+                <div class="overview-item">
+                    <h3><i class="fas fa-landmark"></i> Government</h3>
+                    <p>Federal parliamentary democracy</p>
+                    <p>Constitutional monarchy</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Australia Country Data Portal. Data for curious teens!</p>
+    </footer>
+    
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabs;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].className = tabs[i].className.replace(" active", "");
+            }
+            
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
